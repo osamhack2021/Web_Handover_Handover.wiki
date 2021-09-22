@@ -486,7 +486,24 @@
 </table>
 
 ### 2. 요청변수
-요청변수는 별도로 없습니다.
+<table>
+  <thead>
+    <tr>
+      <th>변수명</th>
+      <th>타입</th>
+      <th>필수여부</th>
+      <th>설명</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>id</td>
+      <td>String</td>
+      <td>N</td>
+      <td>서랍 ID</td>
+    </tr>
+  </tbody>
+</table>
 
 ### 3. 출력결과
 <table>
@@ -529,6 +546,11 @@
       <td>수정 기록</td>
     </tr>
     <tr>
+      <td>lastModified</td>
+      <td>String</td>
+      <td>최종 수정 일시</td>
+    </tr>
+    <tr>
       <td>status</td>
       <td>String</td>
       <td>상태 { draft: 임시저장, archived: 보관, published: 게시 }</td>
@@ -553,11 +575,12 @@
 
 ### 4. 출력예시
 
+
+요청변수 미 입력시
 ```
 [
     {
         title: "서랍01",
-        content: "서랍은 문서들을 담을 수 있는 공간입니다.",
         owner: {
             name: "조나단",
             rank: "대위",
@@ -570,22 +593,54 @@
             read: [ "해군 군수사령부", "해군 군수사령부 정보통신전대" ],
             edit: [ "해군 군수사령부" ]
         },
-        history: {
-            { date: "2021-08-31 10:00:00", user: { name: "조나단", rank: "대위", groupName: "해군 군수사령부" } }
-        },
+        lastModified: "2021-09-14 14:00:00",
         status: "published",
         inspection: {
             result: "true",
             by: { name: "박현준", "rank": "중령", groupName: "해군 군수사령부" },
             date: "2021-09-14 14:00:00"
         },
-        comments: [
-            { content: "댓글입니다.", user: { name: "오지환", rank: "중사", groupName: "해군 군수사령부" } }
-        ],
         tags: [ "인수인계" ]
     },
-    { title: "서랍02", ... }
+    {
+        title: "서랍02",
+        ...
+    }
 ]
+```
+
+요청변수 입력시
+
+```
+{
+    title: "서랍01",
+    content: "서랍은 문서들을 담을 수 있는 공간입니다.",
+    owner: {
+        name: "조나단",
+        rank: "대위",
+        groupName: "해군 군수사령부"
+    },
+    contibutors: [
+        { name: "오지환", rank: "중사", groupName: "해군 군수사령부" }
+    ],
+    accessGroups: {
+        read: [ "해군 군수사령부", "해군 군수사령부 정보통신전대" ],
+        edit: [ "해군 군수사령부" ]
+    },
+    history: {
+        { date: "2021-08-31 10:00:00", user: { name: "조나단", rank: "대위", groupName: "해군 군수사령부" } }
+    },
+    status: "published",
+    inspection: {
+        result: "true",
+        by: { name: "박현준", "rank": "중령", groupName: "해군 군수사령부" },
+        date: "2021-09-14 14:00:00"
+    },
+    comments: [
+        { content: "댓글입니다.", user: { name: "오지환", rank: "중사", groupName: "해군 군수사령부" } }
+    ],
+    tags: [ "인수인계" ]
+}
 ```
 
 ### 5. 에러코드
