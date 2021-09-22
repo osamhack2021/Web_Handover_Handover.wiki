@@ -136,7 +136,7 @@
 
 ***
 
-## User > 사용자 검색
+## User > 사용자 생성
 ### 1. API 기본 정보
 <table>
   <thead>
@@ -148,9 +148,9 @@
   </thead>
   <tbody>
     <tr>
-      <td>GET</td>
+      <td>POST</td>
       <td>/user</td>
-      <td>Handover 회원 조회</td>
+      <td>Handover 사용자 생성</td>
     </tr>
   </tbody>
 </table>
@@ -169,66 +169,56 @@
     <tr>
       <td>serviceNumber</td>
       <td>String</td>
-      <td>N</td>
+      <td>Y</td>
       <td>사용자 군번</td>
     </tr>
     <tr>
-      <td>name</td>
+      <td>password</td>
       <td>String</td>
-      <td>N</td>
-      <td>사용자 이름</td>
+      <td>Y</td>
+      <td>사용자 비밀번호</td>
     </tr>
-    <tr>
-      <td>groupName</td>
-      <td>String</td>
-      <td>N</td>
-      <td>사용자가 소속된 그룹 이름</td>
-    </tr>
-  </tbody>
-</table>
-
-### 3. 출력결과
-<table>
-  <thead>
-    <tr>
-      <th>필드</th>
-      <th>타입</th>
-      <th>설명</th>
-    </tr>
-  </thead>
-  <tbody>
     <tr>
       <td>name</td>
       <td>String</td>
+      <td>Y</td>
       <td>사용자 이름</td>
     </tr>
     <tr>
       <td>rank</td>
       <td>String</td>
+      <td>Y</td>
       <td>사용자 계급</td>
     </tr>
     <tr>
       <td>title</td>
       <td>String</td>
+      <td>Y</td>
       <td>사용자 직위</td>
     </tr>
     <tr>
-      <td>group</td>
+      <td>groupId</td>
       <td>String</td>
-      <td>사용자가 속한 부서</td>
+      <td>Y</td>
+      <td>사용자 소속 부서</td>
     </tr>
     <tr>
       <td>email</td>
       <td>String</td>
+      <td>Y</td>
       <td>사용자 이메일</td>
     </tr>
     <tr>
       <td>tel</td>
       <td>String</td>
+      <td>Y</td>
       <td>사용자 전화번호</td>
     </tr>
   </tbody>
 </table>
+
+### 3. 출력결과
+출력결과는 별도로 없으며, 생성이 완료된 경우 HTTP 코드가 201로 반환됩니다.
 
 ### 4. 에러코드
 <table>
@@ -241,24 +231,19 @@
   </thead>
   <tbody>
     <tr>
-      <td>401</td>
-      <td>Authentication Failed: 인증에 실패했습니다.</td>
-      <td>로그인 세션을 확인해주세요.</td>
+      <td>400</td>
+      <td>잘못된 요청</td>
+      <td>필수 요청 변수들을 모두 입력했는지 확인해주세요.</td>
     </tr>
     <tr>
-      <td>403</td>
-      <td>Forbidden: 권한이 없습니다.</td>
-      <td></td>
-    </tr>
-    <tr>
-      <td>404</td>
-      <td>Not Found: 검색 결과가 없습니다.</td>
+      <td>400</td>
+      <td>Duplicated Key Error: serviceNumber is already exists.</td>
       <td></td>
     </tr>
     <tr>
       <td>500</td>
-      <td>Interner Server Error: 데이터베이스 오류입니다.</td>
-      <td></td>
+      <td>Interner Server Error</td>
+      <td>서버 내부 오류입니다. 개발자에게 문의해주세요.</td>
     </tr>
   </tbody>
 </table>
