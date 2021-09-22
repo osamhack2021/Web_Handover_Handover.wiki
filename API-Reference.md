@@ -453,3 +453,159 @@
     </tr>
   </tbody>
 </table>
+
+***
+
+# Item
+
+* [서랍 검색](#Item--서랍-검색)
+
+***
+
+## Item > 서랍 검색
+### 1. API 기본 정보
+<table>
+  <thead>
+    <tr>
+      <th>메서드</th>
+      <th>요청 URL</th>
+      <th>설명</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>GET</td>
+      <td>/item</td>
+      <td>Handover 서랍 조회</td>
+    </tr>
+  </tbody>
+</table>
+
+### 2. 요청변수
+요청변수는 별도로 없습니다.
+
+### 3. 출력결과
+<table>
+  <thead>
+    <tr>
+      <th>필드</th>
+      <th>타입</th>
+      <th>설명</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>title</td>
+      <td>String</td>
+      <td>서랍 이름</td>
+    </tr>
+    <tr>
+      <td>content</td>
+      <td>String</td>
+      <td>서랍 내용</td>
+    </tr>
+    <tr>
+      <td>ownerServiceNumber</td>
+      <td>Object</td>
+      <td>소유자</td>
+    </tr>
+    <tr>
+      <td>contributors</td>
+      <td>[ Object, ]</td>
+      <td>기여자들</td>
+    </tr>
+    <tr>
+      <td>accessGroups</td>
+      <td>{ read, edit }</td>
+      <td>접근 권한 그룹들</td>
+    </tr>
+    <tr>
+      <td>history</td>
+      <td>[ Object, ]</td>
+      <td>수정 기록</td>
+    </tr>
+    <tr>
+      <td>status</td>
+      <td>String</td>
+      <td>상태 { draft: 임시저장, archived: 보관, published: 게시 }</td>
+    </tr>
+    <tr>
+      <td>inspection</td>
+      <td>Object</td>
+      <td>보안 검수 결과</td>
+    </tr>
+    <tr>
+      <td>comments</td>
+      <td>[ Object, ]</td>
+      <td>댓글들</td>
+    </tr>
+    <tr>
+      <td>tags</td>
+      <td>[ String, ]</td>
+      <td>태그들</td>
+    </tr>
+  </tbody>
+</table>
+
+### 4. 출력예시
+
+```
+[
+	{
+		title: "서랍01",
+		content: "서랍은 문서들을 담을 수 있는 공간입니다.",
+		owner: {
+			name: "조나단",
+			rank: "대위",
+			groupName: "해군 군수사령부"
+		},
+		contibutors: [
+			{ name: "오지환", rank: "중사", groupName: "해군 군수사령부" }
+		],
+		accessGroups: {
+			read: [ "해군 군수사령부", "해군 군수사령부 정보통신전대" ],
+			edit: [ "해군 군수사령부" ]
+		},
+		history: {
+			{ date: "2021-08-31 10:00:00", user: { name: "조나단", rank: "대위", groupName: "해군 군수사령부" } }
+		},
+		status: "published",
+		inspection: {
+			result: "true",
+			by: { name: "박현준", "rank": "중령", groupName: "해군 군수사령부" },
+			date: "2021-09-14 14:00:00"
+		},
+		comments: [
+			{ content: "댓글입니다.", user: { name: "오지환", rank: "중사", groupName: "해군 군수사령부" } }
+		],
+		tags: [ "인수인계" ]
+	}
+]
+```
+
+### 5. 에러코드
+<table>
+  <thead>
+    <tr>
+      <th>HTTP 코드</th>
+      <th>에러 메세지</th>
+      <th>조치방안</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>401</td>
+      <td>Authentication Failed: 인증에 실패했습니다.</td>
+      <td>로그인 세션을 확인해주세요.</td>
+    <tr>
+      <td>404</td>
+      <td>Not Found: 검색 결과가 없습니다.</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>500</td>
+      <td>Interner Server Error: 데이터베이스 오류입니다.</td>
+      <td></td>
+    </tr>
+  </tbody>
+</table>
