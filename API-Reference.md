@@ -553,35 +553,35 @@
 
 ```
 [
-	{
-		title: "서랍01",
-		content: "서랍은 문서들을 담을 수 있는 공간입니다.",
-		owner: {
-			name: "조나단",
-			rank: "대위",
-			groupName: "해군 군수사령부"
-		},
-		contibutors: [
-			{ name: "오지환", rank: "중사", groupName: "해군 군수사령부" }
-		],
-		accessGroups: {
-			read: [ "해군 군수사령부", "해군 군수사령부 정보통신전대" ],
-			edit: [ "해군 군수사령부" ]
-		},
-		history: {
-			{ date: "2021-08-31 10:00:00", user: { name: "조나단", rank: "대위", groupName: "해군 군수사령부" } }
-		},
-		status: "published",
-		inspection: {
-			result: "true",
-			by: { name: "박현준", "rank": "중령", groupName: "해군 군수사령부" },
-			date: "2021-09-14 14:00:00"
-		},
-		comments: [
-			{ content: "댓글입니다.", user: { name: "오지환", rank: "중사", groupName: "해군 군수사령부" } }
-		],
-		tags: [ "인수인계" ]
-	}
+    {
+        title: "서랍01",
+        content: "서랍은 문서들을 담을 수 있는 공간입니다.",
+        owner: {
+            name: "조나단",
+            rank: "대위",
+            groupName: "해군 군수사령부"
+        },
+        contibutors: [
+            { name: "오지환", rank: "중사", groupName: "해군 군수사령부" }
+    ],
+        accessGroups: {
+            read: [ "해군 군수사령부", "해군 군수사령부 정보통신전대" ],
+            edit: [ "해군 군수사령부" ]
+        },
+        history: {
+            { date: "2021-08-31 10:00:00", user: { name: "조나단", rank: "대위", groupName: "해군 군수사령부" } }
+        },
+        status: "published",
+        inspection: {
+            result: "true",
+            by: { name: "박현준", "rank": "중령", groupName: "해군 군수사령부" },
+            date: "2021-09-14 14:00:00"
+        },
+        comments: [
+            { content: "댓글입니다.", user: { name: "오지환", rank: "중사", groupName: "해군 군수사령부" } }
+        ],
+        tags: [ "인수인계" ]
+    }
 ]
 ```
 
