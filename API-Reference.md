@@ -461,6 +461,7 @@
 # Item
 
 * [서랍 검색](#Item--서랍-검색)
+* [서랍 생성](#Item--서랍-생성)
 
 ***
 
@@ -604,6 +605,114 @@
       <td>404</td>
       <td>Not Found: 검색 결과가 없습니다.</td>
       <td></td>
+    </tr>
+    <tr>
+      <td>500</td>
+      <td>Interner Server Error: 데이터베이스 오류입니다.</td>
+      <td></td>
+    </tr>
+  </tbody>
+</table>
+
+***
+
+## Item > 서랍 생성
+### 1. API 기본 정보
+<table>
+  <thead>
+    <tr>
+      <th>메서드</th>
+      <th>요청 URL</th>
+      <th>설명</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>POST</td>
+      <td>/item</td>
+      <td>Handover 서랍 생성</td>
+    </tr>
+  </tbody>
+</table>
+
+### 2. 요청변수
+<table>
+  <thead>
+    <tr>
+      <th>필드</th>
+      <th>타입</th>
+      <th>필수여부</th>
+      <th>설명</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>title</td>
+      <td>String</td>
+      <td>Y</td>
+      <td>서랍 이름</td>
+    </tr>
+    <tr>
+      <td>content</td>
+      <td>String</td>
+      <td>N</td>
+      <td>서랍 내용</td>
+    </tr>
+    <tr>
+      <td>ownerServiceNumber</td>
+      <td>Object</td>
+      <td>N</td>
+      <td>소유자</td>
+    </tr>
+    <tr>
+      <td>contributors</td>
+      <td>[ Object, ]</td>
+      <td>N</td>
+      <td>기여자들</td>
+    </tr>
+    <tr>
+      <td>accessGroups</td>
+      <td>{ read, edit }</td>
+      <td>N</td>
+      <td>값 미지정시 소속부대로 설정</td>
+    </tr>
+    <tr>
+      <td>status</td>
+      <td>String</td>
+      <td>Y</td>
+      <td>상태 { draft: 임시저장, archived: 보관, published: 게시 }</td>
+    </tr>
+    <tr>
+      <td>tags</td>
+      <td>[ String, ]</td>
+      <td>N</td>
+      <td>태그들</td>
+    </tr>
+  </tbody>
+</table>
+
+### 3. 출력결과
+출력결과는 별도로 없으며, 생성이 완료된 경우 HTTP 코드가 `201`로 반환됩니다.
+
+### 4. 에러코드
+<table>
+  <thead>
+    <tr>
+      <th>HTTP 코드</th>
+      <th>에러 메세지</th>
+      <th>조치방안</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>400</td>
+      <td>잘못된 요청</td>
+      <td>필수 요청 변수들을 모두 입력했는지 확인해주세요.</td>
+    </tr>
+    <tr>
+      <td>401</td>
+      <td>Authentication Failed: 인증에 실패했습니다.</td>
+      <td>로그인 세션을 확인해주세요.</td>
     </tr>
     <tr>
       <td>500</td>
