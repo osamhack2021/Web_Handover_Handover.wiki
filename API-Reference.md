@@ -563,7 +563,7 @@
         },
         contibutors: [
             { name: "오지환", rank: "중사", groupName: "해군 군수사령부" }
-    ],
+        ],
         accessGroups: {
             read: [ "해군 군수사령부", "해군 군수사령부 정보통신전대" ],
             edit: [ "해군 군수사령부" ]
@@ -581,7 +581,8 @@
             { content: "댓글입니다.", user: { name: "오지환", rank: "중사", groupName: "해군 군수사령부" } }
         ],
         tags: [ "인수인계" ]
-    }
+    },
+    { name: '서랍02', ... }
 ]
 ```
 
