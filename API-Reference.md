@@ -725,6 +725,47 @@
   </tbody>
 </table>
 
+***
+
+## Item > 서랍 정보 갱신
+### 1. API 기본 정보
+<table>
+  <thead>
+    <tr>
+      <th>메서드</th>
+      <th>요청 URL</th>
+      <th>설명</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>UPDATE</td>
+      <td>/item/:{서랍ID}</td>
+      <td>Handover 서랍 정보 갱신</td>
+    </tr>
+  </tbody>
+</table>
+
+***
+
+## Item > 서랍 삭제
+### 1. API 기본 정보
+<table>
+  <thead>
+    <tr>
+      <th>메서드</th>
+      <th>요청 URL</th>
+      <th>설명</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>DELETE</td>
+      <td>/item/:{서랍ID}</td>
+      <td>Handover 서랍 삭제</td>
+    </tr>
+  </tbody>
+</table>
 
 ***
 
