@@ -33,7 +33,7 @@
       <th>변수명</th>
       <th>타입</th>
       <th>필수여부</th>
-      <th>기본 값</th>
+      <th>설명</th>
     </tr>
   </thead>
   <tbody>
@@ -162,7 +162,7 @@
       <th>변수명</th>
       <th>타입</th>
       <th>필수여부</th>
-      <th>기본 값</th>
+      <th>설명</th>
     </tr>
   </thead>
   <tbody>
@@ -276,7 +276,7 @@
       <th>변수명</th>
       <th>타입</th>
       <th>필수여부</th>
-      <th>기본 값</th>
+      <th>설명</th>
     </tr>
   </thead>
   <tbody>
@@ -400,7 +400,7 @@
       <th>변수명</th>
       <th>타입</th>
       <th>필수여부</th>
-      <th>기본 값</th>
+      <th>설명</th>
     </tr>
   </thead>
   <tbody>
