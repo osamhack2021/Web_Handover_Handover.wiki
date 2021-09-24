@@ -1,9 +1,103 @@
 # User
 
+* [로그인(#User--로그인)
 * [사용자 검색](#User--사용자-검색)
 * [사용자 생성](#User--사용자-생성)
 * [사용자 정보 갱신](#User--사용자-정보-갱신)
 * [사용자 삭제](#User--사용자-삭제)
+
+***
+
+## User > 로그인
+### 1. API 기본 정보
+<table>
+  <thead>
+    <tr>
+      <th>메서드</th>
+      <th>요청 URL</th>
+      <th>설명</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>POST</td>
+      <td>/login</td>
+      <td>Handover 로그인</td>
+    </tr>
+  </tbody>
+</table>
+
+### 2. 요청변수
+<table>
+  <thead>
+    <tr>
+      <th>변수명</th>
+      <th>타입</th>
+      <th>필수여부</th>
+      <th>설명</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>serviceNumber</td>
+      <td>String</td>
+      <td>Y</td>
+      <td>사용자 군번</td>
+    </tr>
+    <tr>
+      <td>password</td>
+      <td>String</td>
+      <td>Y</td>
+      <td>사용자 비밀번호</td>
+    </tr>
+  </tbody>
+</table>
+
+### 3. 출력결과
+<table>
+  <thead>
+    <tr>
+      <th>필드</th>
+      <th>타입</th>
+      <th>설명</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>result</td>
+      <td>String</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>token</td>
+      <td>String</td>
+      <td>JWT 토큰</td>
+    </tr>
+  </tbody>
+</table>
+
+### 4. 에러코드
+<table>
+  <thead>
+    <tr>
+      <th>HTTP 코드</th>
+      <th>에러 메세지</th>
+      <th>조치방안</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>401</td>
+      <td>Authentication Failed: 인증에 실패했습니다.</td>
+      <td>로그인 세션을 확인해주세요.</td>
+    </tr>
+    <tr>
+      <td>500</td>
+      <td>Interner Server Error</td>
+      <td>서버 내부 오류입니다. 개발자에게 문의하세요.</td>
+    </tr>
+  </tbody>
+</table>
 
 ***
 
